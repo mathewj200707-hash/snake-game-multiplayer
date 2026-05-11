@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <style>
+        body { font-family: sans-serif; background: #222; color: white; padding: 50px; }
+        .panel { background: #333; padding: 20px; border-radius: 8px; max-width: 400px; }
+        input, button { padding: 10px; margin: 5px 0; width: 100%; box-sizing: border-box; }
+        button { background: #e74c3c; color: white; border: none; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="panel">
+        <h2>Snake Admin Control</h2>
+        <input type="password" id="adminPass" placeholder="Admin Password">
+        
+        <hr>
+        <h3>Reset Server</h3>
+        <p>Kicks everyone and resets the map.</p>
+        <button onclick="sendAction('reset')">HARD RESET SERVER</button>
+
+        <hr>
+        <h3>Kick Player</h3>
+        <input type="text" id="targetId" placeholder="Socket ID to kick">
+        <button onclick="sendAction('kick')">Kick Player</button>
+    </div>
+
+    <script>
+        async function sendAction(action) {
+            const password = document.getElementById('adminPass').value;
+            const targetId = document.getElementById('targetId').value;
+
+            const res = await fetch('/admin/action', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ password, action, targetId })
+            });
+
+            if (res.ok) alert('Command executed successfully.');
+            else alert('Failed: ' + res.statusText);
+        }
+    </script>
+</body>
+</html>
